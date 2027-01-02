@@ -563,12 +563,16 @@ void test15680()
 
 // https://github.com/dlang/dmd/issues/24904
 
-struct Opaque24904;
+struct Opaque24904A;
+struct Opaque24904B;
 
 void test24904()
 {
-    auto ti = typeid(Opaque24904);
-    assert(ti.toString() is null);
+    auto a = typeid(Opaque24904A);
+    auto b = typeid(Opaque24904B);
+    assert(a.toString() == "testtypeid.Opaque24904A");
+    assert(b.toString() == "testtypeid.Opaque24904B");
+    assert(a != b);
 }
 
 /******************************************************/

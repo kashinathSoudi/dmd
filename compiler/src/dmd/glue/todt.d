@@ -1473,9 +1473,13 @@ private extern (C++) class TypeInfoDtVisitor : Visitor
 
         if (!sd.members)
         {
-            // opaque struct: zero-fill the fields after the vtbl and monitor
+            // opaque struct: only mangledName is known, zero-fill the other fields
             const header = (Type.typeinfostruct.hasMonitor() ? 2 : 1) * target.ptrsize;
-            dtb.nzeros(cast(uint)(Type.typeinfostruct.structsize - header));
+            const len = strlen(tc.deco);
+            dtb.size(len);                                      // mangledName.length
+            dtb.xoff(cast(Symbol*)d.csym, Type.typeinfostruct.structsize); // mangledName.ptr
+            dtb.nzeros(cast(uint)(Type.typeinfostruct.structsize - header - 2 * target.ptrsize));
+            dtb.nbytes(tc.deco[0 .. len + 1]);
             return;
         }
 

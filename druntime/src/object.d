@@ -2057,7 +2057,7 @@ class TypeInfo_Struct : TypeInfo
     {
         import core.demangle : demangleType;
 
-        if (mangledName is null) // e.g., opaque structs
+        if (mangledName is null)
             return null;
 
         const key = cast(const void*) this; // faster lookup than TypeInfo_Struct, at the cost of potential duplicates per binary
