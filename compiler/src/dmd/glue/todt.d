@@ -1472,7 +1472,12 @@ private extern (C++) class TypeInfoDtVisitor : Visitor
         StructDeclaration sd = tc.sym;
 
         if (!sd.members)
+        {
+            // opaque struct: zero-fill the fields after the vtbl and monitor
+            const header = (Type.typeinfostruct.hasMonitor() ? 2 : 1) * target.ptrsize;
+            dtb.nzeros(cast(uint)(Type.typeinfostruct.structsize - header));
             return;
+        }
 
         if (sd.semanticRun < PASS.semantic3done)
         {

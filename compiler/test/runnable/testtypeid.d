@@ -561,6 +561,18 @@ void test15680()
 
 /******************************************************/
 
+// https://github.com/dlang/dmd/issues/24904
+
+struct Opaque24904;
+
+void test24904()
+{
+    auto ti = typeid(Opaque24904);
+    assert(ti.toString() is null);
+}
+
+/******************************************************/
+
 int main()
 {
     test2();
@@ -601,6 +613,7 @@ int main()
     test13045a();
     test13045b();
     test15680();
+    test24904();
 
     return 0;
 }
